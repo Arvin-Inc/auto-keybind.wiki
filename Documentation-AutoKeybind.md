@@ -70,23 +70,3 @@ Mulai membatalkan worker lama sebelum mengirim paket pertama. Berhenti, F10,
 dan penghentian script membatalkan worker. Jika pengiriman gagal di tengah
 pengulangan, status berubah menjadi berhenti dan alasan ditampilkan melalui
 chat bila SA-MP masih tersedia.
-
-## Build obfuscated
-
-- Source tetap terbaca sebagai `AutoKeybindV.lua`; file distribusi baru bernama
-  `AutoKeybind-1.1.0.lua`. File 1.0.3 tidak ditimpa.
-- Build menggunakan alat lokal sementara yang sudah tersedia: `luamin@1.0.4`
-  untuk pemadatan/penggantian nama lokal, `luaparse@0.3.1` untuk parsing Lua 5.1,
-  dan `fengari-node-cli@0.1.0` untuk pengujian stub. Tidak ada dependensi baru
-  pada runtime game atau paket yang ditambahkan ke repository.
-- Sebanyak **39 literal string** disamarkan menjadi tabel angka dengan decoder
-  lokal. Hasil decoding masing-masing diperiksa terhadap byte string semula.
-- Fungsi global `SendKey`, `main`, `onWindowMessage`, dan `onScriptTerminate`
-  dipertahankan. Tidak ada loader `loadstring` atau unduhan kode saat runtime.
-- Artefak berukuran **6749 byte**. Header mencatat versi, author, dan SHA256
-  source: `1486c296d6641c37986eb3440530988c3690351c3b617bf74a111c354f86d4a1`.
-- Source, backup, dan tes tetap diabaikan Git; artefak serta dokumentasi dapat
-  dilacak Git. Setiap perubahan source memerlukan build dan pengujian ulang.
-
-Obfuscation mempersulit pembacaan, tetapi tetap bisa dianalisis atau dipulihkan
-oleh pemilik file. Source yang pernah dikomit tetap bisa ada di riwayat Git.
