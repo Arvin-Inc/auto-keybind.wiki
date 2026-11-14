@@ -90,24 +90,3 @@ chat bila SA-MP masih tersedia.
 
 Obfuscation mempersulit pembacaan, tetapi tetap bisa dianalisis atau dipulihkan
 oleh pemilik file. Source yang pernah dikomit tetap bisa ada di riwayat Git.
-
-## Verifikasi
-
-Source dan artefak masing-masing lulus **14 kelompok tes stub**
-MoonLoader/mimgui/sinkronisasi. Pemeriksaan mencakup metadata versi/author,
-keenam pemetaan paket, paket pertama langsung pada delay 10000 ms,
-stop/restart, 32 kombinasi status UI dengan panel terbuka/tertutup, perubahan
-pilihan/delay, pembatasan delay, kegagalan status pemain/alokasi/pengiriman,
-pembebasan buffer, F10/Escape/X, terminate, dan dependensi SA-MP yang hilang.
-
-Pengembang yang memiliki tes lokal dapat menjalankan dari folder `monetloader/`:
-
-```powershell
-npx --yes --package fengari-node-cli@0.1.0 fengari tests/autoOtot.spec.lua AutoKeybindV.lua
-npx --yes --package fengari-node-cli@0.1.0 fengari tests/autoOtot.spec.lua AutoKeybind-1.1.0.lua
-```
-
-Sintaks source dan artefak juga lolos parsing Lua 5.1. Hash source cocok dengan
-header artefak dan source tidak berubah selama build. Hasil ini belum
-membuktikan pemuatan DLL, rendering DirectX, keyboard fisik, atau penerimaan
-aksi oleh server. Pengujian langsung di game masih diperlukan.
